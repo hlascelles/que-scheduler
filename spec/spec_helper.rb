@@ -10,11 +10,8 @@ Coveralls.wear!
 # ENV['ZONEBIE_TZ'] = 'International Date Line West'
 # Require zonebie before most other gems to ensure it sets the correct test timezone.
 if ENV["CI"].present?
-  # Changing the TZ in CI builds has proved to be hard, if not impossible. So, on CI only, shift
-  # zonebie to using what is already present. For local builds, let zonebie randomise it.
-  tz_identifier = `cat /etc/timezone`.strip
-  puts "TZ appears to be #{tz_identifier}"
-  ENV["ZONEBIE_TZ"] = tz_identifier
+  # GitHub runners are always UTC; locally let zonebie randomise it.
+  ENV["ZONEBIE_TZ"] = "Etc/UTC"
 end
 require "active_support" # https://github.com/rails/rails/issues/49495#issuecomment-1748812627
 require "zonebie/rspec"
